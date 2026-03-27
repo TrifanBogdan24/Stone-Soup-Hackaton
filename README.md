@@ -39,4 +39,5 @@
   - `docker compose up --build`
 - Rerun seeder:
   - `docker compose run --rm --no-deps db-seeder`
-  - 
+
+

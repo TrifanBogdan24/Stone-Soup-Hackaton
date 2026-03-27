@@ -1,0 +1,5 @@
+pytest==8.0.0
+requests==2.31.0
+allure-pytest==2.13.2
+python-jose[cryptography]==3.3.0
+pytest-xdist==3.5.0

@@ -1,0 +1,18 @@
+FROM frankescobar/allure-docker-service:latest
+
+# Directorul unde Allure cauta rezultatele in imaginea asta
+ENV RESULTS_DIRECTORY=/app/allure-results
+ENV REPORT_DIRECTORY=/app/allure-report
+
+# Copiem rezultatele generate de pytest din host in container
+COPY ../allure-results ${RESULTS_DIRECTORY}
+
+# Generam raportul static la build
+RUN allure generate ${RESULTS_DIRECTORY} -o ${REPORT_DIRECTORY} --clean
+
+# Expunem portul implicit al serviciului
+EXPOSE 5050
+EXPOSE 4040
+
+# Pornim serverul de vizualizare
+CMD ["allure", "open", "--port", "5050", "/app/allure-report"]
