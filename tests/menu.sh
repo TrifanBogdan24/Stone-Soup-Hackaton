@@ -53,21 +53,12 @@ function run_tests() {
 }
 
 function show_report() {
-    echo -e "${GREEN}[*] Construire container raport Allure (fara Java local)...${NC}"
-    
-    # Mergem in radacina proiectului pentru a avea contextul corect
-    cd ..
-    
-    # Stergem containerul vechi daca exista
-    docker rm -f allure-report-container 2>/dev/null
-    
-    # Build la imaginea de raport
-    docker build -t allure-report -f tests/Dockerfile.report .
-    
-    echo -e "${GREEN}[+] Raportul este gata! Acceseaza: http://localhost:5050${NC}"
-    
-    # Rulam containerul
-    docker run -d --name allure-report-container -p 5050:5050 allure-report
+    if [ ! -d "$ALLURE_RESULTS" ]; then
+        echo -e "${RED}[!] Nu exista rezultate de testare. Ruleaza 'run_tests.sh test' mai intai.${NC}"
+        exit 1
+    fi
+    echo -e "${GREEN}[*] Generare raport Allure...${NC}"
+    allure serve "$ALLURE_RESULTS"
 }
 
 function clean() {
